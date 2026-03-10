@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { useAccount } from "wagmi";
 import AppLayout from "@/components/layout/AppLayout";
+import WalletConnectModal from "@/components/wallet/WalletConnectModal";
 import NFTCard from "@/components/nft/NFTCard";
 import { nfts, walletStats } from "@/lib/mock-data";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export default function Landing() {
-  const { isConnected } = useAccount();
+  const [isConnected, setIsConnected] = useState(false);
+  const [walletAddress, setWalletAddress] = useState("");
 
   return (
     <AppLayout>
@@ -22,13 +22,13 @@ export default function Landing() {
 
         <div className="relative z-10 text-center px-8 max-w-3xl">
           <h1 className="font-display text-4xl md:text-6xl text-foreground leading-tight">
-            EXCAVATE
+            GALI ARTEFAK
             <br />
-            <span className="text-primary">DIGITAL ARTIFACTS</span>
+            <span className="text-primary">DIGITAL</span>
           </h1>
           <p className="font-body text-muted-foreground mt-6 text-lg max-w-xl mx-auto">
-            An NFT platform with the soul of Nusantara. Collect, stake, and build community
-            in one digital archaeological expedition.
+            Platform NFT dengan jiwa Nusantara. Koleksi, staking, dan komunitas
+            dalam satu ekspedisi arkeologis digital.
           </p>
 
           <div className="flex items-center justify-center gap-4 mt-10">
@@ -36,9 +36,24 @@ export default function Landing() {
               to="/marketplace"
               className="px-8 py-4 bg-primary text-primary-foreground font-display text-sm hover:opacity-90 transition-opacity duration-0"
             >
-              EXPLORE MARKET
+              JELAJAHI PASAR
             </Link>
-            <ConnectButton />
+            <WalletConnectModal
+              isConnected={isConnected}
+              onConnect={(wallet) => {
+                setIsConnected(true);
+                setWalletAddress("0x1a2b3c4d5e6f7890abcdef1234567890abcdef12");
+              }}
+              onDisconnect={() => {
+                setIsConnected(false);
+                setWalletAddress("");
+              }}
+              address={walletAddress}
+            >
+              <button className="px-8 py-4 border border-border text-foreground font-display text-sm hover:border-primary hover:text-primary transition-colors duration-0">
+                {isConnected ? "WALLET ✓" : "HUBUNGKAN WALLET"}
+              </button>
+            </WalletConnectModal>
           </div>
         </div>
       </section>
@@ -48,9 +63,9 @@ export default function Landing() {
         <div className="grid grid-cols-2 md:grid-cols-4">
           {[
             { label: "Total Volume", value: "12,450 ETH" },
-            { label: "Artifacts", value: "8,234" },
-            { label: "Collectors", value: "3,891" },
-            { label: "Creators", value: "456" },
+            { label: "Artefak", value: "8,234" },
+            { label: "Kolektor", value: "3,891" },
+            { label: "Kreator", value: "456" },
           ].map((stat, i) => (
             <div
               key={stat.label}
@@ -68,12 +83,12 @@ export default function Landing() {
       {/* Featured NFTs */}
       <section className="p-8 md:p-16">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="font-display text-xl text-foreground">FEATURED ARTIFACTS</h2>
+          <h2 className="font-display text-xl text-foreground">ARTEFAK UNGGULAN</h2>
           <Link
             to="/marketplace"
             className="text-xs text-primary font-display hover:opacity-80 transition-opacity duration-0"
           >
-            VIEW ALL →
+            LIHAT SEMUA →
           </Link>
         </div>
 
@@ -87,22 +102,22 @@ export default function Landing() {
       {/* CTA Section */}
       <section className="p-8 md:p-16 border-t border-border">
         <div className="bg-card border border-border p-12 text-center">
-          <h2 className="font-display text-2xl text-foreground">START YOUR EXPEDITION</h2>
+          <h2 className="font-display text-2xl text-foreground">MULAI EKSPEDISI</h2>
           <p className="text-muted-foreground font-body mt-4 max-w-md mx-auto">
-            Connect your wallet, excavate your first artifact, and join the collector community.
+            Hubungkan wallet, gali artefak pertamamu, dan bergabung dengan komunitas kolektor Nusantara.
           </p>
           <div className="flex justify-center gap-4 mt-8">
             <Link
               to="/staking"
               className="px-8 py-4 bg-primary text-primary-foreground font-display text-sm"
             >
-              START STAKING
+              MULAI STAKING
             </Link>
             <Link
               to="/community"
               className="px-8 py-4 border border-border text-foreground font-display text-sm hover:border-primary transition-colors duration-0"
             >
-              JOIN COMMUNITY
+              GABUNG KOMUNITAS
             </Link>
           </div>
         </div>
@@ -111,7 +126,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="border-t border-border p-8 text-center">
         <p className="font-display text-xs text-muted-foreground">
-          TANAH NFT © 2026 — DIGITAL ARCHAEOLOGICAL EXPEDITION
+          TANAH NFT © 2026 — EKSPEDISI ARKEOLOGIS DIGITAL
         </p>
       </footer>
     </AppLayout>

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { useAccount } from "wagmi";
+import { motion } from "framer-motion";
 
 interface NavItem {
   path: string;
@@ -12,7 +11,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   {
     path: "/",
-    label: "Home",
+    label: "Beranda",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
         <path d="M3 12L12 3L21 12" />
@@ -23,7 +22,7 @@ const navItems: NavItem[] = [
   },
   {
     path: "/marketplace",
-    label: "Market",
+    label: "Pasar",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
         <rect x="3" y="3" width="7" height="7" />
@@ -46,7 +45,7 @@ const navItems: NavItem[] = [
   },
   {
     path: "/community",
-    label: "Community",
+    label: "Komunitas",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
         <circle cx="9" cy="7" r="4" />
@@ -88,7 +87,7 @@ const navItems: NavItem[] = [
 
 export default function Sidebar() {
   const location = useLocation();
-  const { address, isConnected } = useAccount();
+  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
   return (
     <nav className="fixed left-0 top-0 h-full w-16 hover:w-52 bg-sidebar border-r border-border z-50 flex flex-col transition-all duration-0 group overflow-hidden">
@@ -110,6 +109,8 @@ export default function Sidebar() {
             <Link
               key={item.path}
               to={item.path}
+              onMouseEnter={() => setHoveredItem(item.path)}
+              onMouseLeave={() => setHoveredItem(null)}
               className={`relative flex items-center gap-3 px-3 py-3 transition-colors duration-0 ${
                 isActive
                   ? "text-primary bg-sidebar-accent"
@@ -131,9 +132,11 @@ export default function Sidebar() {
       {/* Wallet indicator */}
       <div className="p-2 border-t border-border">
         <div className="flex items-center gap-3 px-3 py-3 text-muted-foreground">
-          <div className={`w-2 h-2 min-w-[0.5rem] rounded-full ${isConnected ? "bg-green-500" : "bg-muted-foreground"}`} />
+          <div className="w-6 h-6 min-w-[1.5rem] bg-accent flex items-center justify-center">
+            <div className="w-2 h-2 bg-accent-foreground" />
+          </div>
           <span className="font-body text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-0 whitespace-nowrap">
-            {isConnected && address ? `${address.slice(0, 6)}...${address.slice(-4)}` : "Not Connected"}
+            0x1a2b...3c4d
           </span>
         </div>
       </div>
