@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface NavItem {
   path: string;
@@ -29,6 +29,17 @@ const navItems: NavItem[] = [
         <rect x="14" y="3" width="7" height="7" />
         <rect x="3" y="14" width="7" height="7" />
         <rect x="14" y="14" width="7" height="7" />
+      </svg>
+    ),
+  },
+  {
+    path: "/mint",
+    label: "Mint",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8V16" />
+        <path d="M8 12H16" />
       </svg>
     ),
   },
@@ -88,6 +99,7 @@ const navItems: NavItem[] = [
 export default function Sidebar() {
   const location = useLocation();
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+  const { user, profile, signOut } = useAuth();
 
   return (
     <nav className="fixed left-0 top-0 h-full w-16 hover:w-52 bg-sidebar border-r border-border z-50 flex flex-col transition-all duration-0 group overflow-hidden">
@@ -129,16 +141,48 @@ export default function Sidebar() {
         })}
       </div>
 
-      {/* Wallet indicator */}
+      {/* User/Auth section */}
       <div className="p-2 border-t border-border">
-        <div className="flex items-center gap-3 px-3 py-3 text-muted-foreground">
-          <div className="w-6 h-6 min-w-[1.5rem] bg-accent flex items-center justify-center">
-            <div className="w-2 h-2 bg-accent-foreground" />
-          </div>
-          <span className="font-body text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-0 whitespace-nowrap">
-            0x1a2b...3c4d
-          </span>
-        </div>
+        {user ? (
+          <>
+            <Link to="/profile" className="flex items-center gap-3 px-3 py-3 text-muted-foreground hover:text-foreground hover:bg-sidebar-accent transition-colors">
+              <div className="w-6 h-6 min-w-[1.5rem] bg-primary flex items-center justify-center overflow-hidden">
+                {profile?.avatar_url ? (
+                  <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <span className="font-display text-[10px] text-primary-foreground">
+                    {profile?.display_name?.[0]?.toUpperCase() || "?"}
+                  </span>
+                )}
+              </div>
+              <span className="font-body text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-0 whitespace-nowrap truncate">
+                {profile?.display_name || "Profil"}
+              </span>
+            </Link>
+            <button
+              onClick={() => signOut()}
+              className="flex items-center gap-3 px-3 py-2 text-muted-foreground hover:text-destructive w-full transition-colors"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="min-w-[1.5rem]">
+                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                <polyline points="16,17 21,12 16,7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span className="font-body text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-0 whitespace-nowrap">
+                Keluar
+              </span>
+            </button>
+          </>
+        ) : (
+          <Link to="/auth" className="flex items-center gap-3 px-3 py-3 text-muted-foreground hover:text-foreground hover:bg-sidebar-accent transition-colors">
+            <div className="w-6 h-6 min-w-[1.5rem] bg-accent flex items-center justify-center">
+              <div className="w-2 h-2 bg-accent-foreground" />
+            </div>
+            <span className="font-body text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-0 whitespace-nowrap">
+              Masuk
+            </span>
+          </Link>
+        )}
       </div>
     </nav>
   );
