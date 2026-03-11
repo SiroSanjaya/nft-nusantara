@@ -14,7 +14,235 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      community_posts: {
+        Row: {
+          author_id: string
+          content: string
+          created_at: string
+          id: string
+          likes: number | null
+          replies: number | null
+          tags: string[] | null
+          updated_at: string
+        }
+        Insert: {
+          author_id: string
+          content: string
+          created_at?: string
+          id?: string
+          likes?: number | null
+          replies?: number | null
+          tags?: string[] | null
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          likes?: number | null
+          replies?: number | null
+          tags?: string[] | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      nfts: {
+        Row: {
+          chain: string | null
+          collection: string | null
+          contract_address: string | null
+          created_at: string
+          creator_id: string | null
+          currency: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          is_listed: boolean | null
+          likes: number | null
+          metadata: Json | null
+          name: string
+          owner_id: string | null
+          price: number | null
+          rarity: string | null
+          token_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          chain?: string | null
+          collection?: string | null
+          contract_address?: string | null
+          created_at?: string
+          creator_id?: string | null
+          currency?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_listed?: boolean | null
+          likes?: number | null
+          metadata?: Json | null
+          name: string
+          owner_id?: string | null
+          price?: number | null
+          rarity?: string | null
+          token_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          chain?: string | null
+          collection?: string | null
+          contract_address?: string | null
+          created_at?: string
+          creator_id?: string | null
+          currency?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_listed?: boolean | null
+          likes?: number | null
+          metadata?: Json | null
+          name?: string
+          owner_id?: string | null
+          price?: number | null
+          rarity?: string | null
+          token_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+          user_id: string
+          wallet_address: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id: string
+          wallet_address?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id?: string
+          wallet_address?: string | null
+        }
+        Relationships: []
+      }
+      staking_records: {
+        Row: {
+          amount: number
+          apy: number | null
+          created_at: string
+          id: string
+          lock_until: string | null
+          nft_id: string | null
+          pool_name: string
+          rewards_earned: number | null
+          status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          apy?: number | null
+          created_at?: string
+          id?: string
+          lock_until?: string | null
+          nft_id?: string | null
+          pool_name: string
+          rewards_earned?: number | null
+          status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          apy?: number | null
+          created_at?: string
+          id?: string
+          lock_until?: string | null
+          nft_id?: string | null
+          pool_name?: string
+          rewards_earned?: number | null
+          status?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staking_records_nft_id_fkey"
+            columns: ["nft_id"]
+            isOneToOne: false
+            referencedRelation: "nfts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      transactions: {
+        Row: {
+          chain: string | null
+          created_at: string
+          currency: string | null
+          from_user_id: string | null
+          id: string
+          nft_id: string | null
+          price: number | null
+          status: string | null
+          to_user_id: string | null
+          tx_hash: string | null
+          type: string | null
+        }
+        Insert: {
+          chain?: string | null
+          created_at?: string
+          currency?: string | null
+          from_user_id?: string | null
+          id?: string
+          nft_id?: string | null
+          price?: number | null
+          status?: string | null
+          to_user_id?: string | null
+          tx_hash?: string | null
+          type?: string | null
+        }
+        Update: {
+          chain?: string | null
+          created_at?: string
+          currency?: string | null
+          from_user_id?: string | null
+          id?: string
+          nft_id?: string | null
+          price?: number | null
+          status?: string | null
+          to_user_id?: string | null
+          tx_hash?: string | null
+          type?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_nft_id_fkey"
+            columns: ["nft_id"]
+            isOneToOne: false
+            referencedRelation: "nfts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
