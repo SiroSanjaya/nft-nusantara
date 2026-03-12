@@ -1,14 +1,17 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { ConnectButton } from "@rainbow-me/rainbowkit";
 import AppLayout from "@/components/layout/AppLayout";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useWalletProfile } from "@/hooks/useWalletProfile";
 
 export default function Profile() {
   const { user, profile, updateProfile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { address, isConnected } = useWalletProfile();
   const [displayName, setDisplayName] = useState("");
   const [bio, setBio] = useState("");
   const [saving, setSaving] = useState(false);
@@ -111,11 +114,26 @@ export default function Profile() {
               />
             </div>
 
+            {/* Wallet Connection */}
             <div>
-              <label className="text-[10px] text-muted-foreground font-body uppercase tracking-wider">Wallet Address</label>
-              <p className="mt-1 text-sm font-mono text-muted-foreground">
-                {profile?.wallet_address || "Belum terhubung"}
-              </p>
+              <label className="text-[10px] text-muted-foreground font-body uppercase tracking-wider">Wallet (Sepolia Testnet)</label>
+              <div className="mt-2 flex items-center gap-4">
+                <ConnectButton
+                  showBalance={true}
+                  chainStatus="icon"
+                  accountStatus="address"
+                />
+              </div>
+              {isConnected && address && (
+                <p className="mt-2 text-xs font-mono text-emas break-all">
+                  ✓ Terhubung: {address}
+                </p>
+              )}
+              {!isConnected && profile?.wallet_address && (
+                <p className="mt-2 text-xs font-mono text-muted-foreground break-all">
+                  Terakhir: {profile.wallet_address}
+                </p>
+              )}
             </div>
 
             <button
@@ -142,6 +160,7 @@ export default function Profile() {
                   {nft.image_url && <img src={nft.image_url} alt={nft.name} className="w-full aspect-square object-cover mb-2" />}
                   <p className="font-display text-xs text-foreground">{nft.name}</p>
                   <p className="text-[10px] text-muted-foreground font-body">{nft.rarity}</p>
+                  {nft.token_id && <p className="text-[10px] text-emas font-mono">Token #{nft.token_id}</p>}
                 </div>
               ))}
             </div>
@@ -164,6 +183,11 @@ export default function Profile() {
                   <span className={`${tx.status === "confirmed" ? "text-primary" : tx.status === "failed" ? "text-destructive" : "text-muted-foreground"}`}>
                     {tx.status}
                   </span>
+                  {tx.tx_hash && (
+                    <a href={`https://sepolia.etherscan.io/tx/${tx.tx_hash}`} target="_blank" rel="noopener noreferrer" className="text-emas hover:underline">
+                      Etherscan ↗
+                    </a>
+                  )}
                   <span className="text-muted-foreground">{new Date(tx.created_at).toLocaleDateString("id")}</span>
                 </div>
               ))}
