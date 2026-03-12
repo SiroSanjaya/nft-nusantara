@@ -103,17 +103,52 @@ export default function NFTDetail() {
                 {nft.price} {nft.currency}
               </p>
 
+              {/* Mode toggle */}
+              <div className="flex gap-2 mt-4">
+                <button
+                  onClick={() => setOnChain(false)}
+                  className={`flex-1 py-2 text-xs font-display border transition-colors ${
+                    !onChain ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground"
+                  }`}
+                >
+                  OFF-CHAIN
+                </button>
+                <button
+                  onClick={() => setOnChain(true)}
+                  className={`flex-1 py-2 text-xs font-display border transition-colors ${
+                    onChain ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground"
+                  }`}
+                >
+                  ON-CHAIN (SEPOLIA)
+                </button>
+              </div>
+
               {bought ? (
                 <div className="mt-6 p-4 border border-emas bg-muted text-center">
                   <p className="font-display text-sm text-emas">ARTEFAK BERHASIL DIPEROLEH! ✓</p>
                 </div>
+              ) : onChain ? (
+                !isConnected ? (
+                  <div className="mt-6 flex flex-col items-center gap-3">
+                    <p className="text-xs text-muted-foreground font-body">Hubungkan wallet untuk membeli on-chain</p>
+                    <ConnectButton />
+                  </div>
+                ) : (
+                  <button
+                    onClick={handleOnChainBuy}
+                    disabled={isBuying}
+                    className="w-full mt-6 py-4 bg-primary text-primary-foreground font-display text-sm hover:opacity-90 transition-opacity duration-0 disabled:opacity-50"
+                  >
+                    {isPending ? "MENUNGGU WALLET..." : isConfirming ? "MENGONFIRMASI..." : "BELI ON-CHAIN"}
+                  </button>
+                )
               ) : (
                 <button
-                  onClick={handleBuy}
+                  onClick={handleOffChainBuy}
                   disabled={isBuying}
                   className="w-full mt-6 py-4 bg-primary text-primary-foreground font-display text-sm hover:opacity-90 transition-opacity duration-0 disabled:opacity-50"
                 >
-                  {isBuying ? "MENGESKAVASI..." : "BELI ARTEFAK"}
+                  {offChainBuying ? "MENGESKAVASI..." : "BELI ARTEFAK"}
                 </button>
               )}
             </div>
