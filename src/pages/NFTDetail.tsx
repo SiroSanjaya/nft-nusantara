@@ -2,29 +2,48 @@ import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { nfts } from "@/lib/mock-data";
+import { useNFTBuy } from "@/hooks/useNFTContract";
+import { useAccount } from "wagmi";
+import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { toast } from "sonner";
 
 export default function NFTDetail() {
   const { id } = useParams();
   const nft = nfts.find((n) => n.id === id);
-  const [isBuying, setIsBuying] = useState(false);
+  const [onChain, setOnChain] = useState(false);
+  const [offChainBuying, setOffChainBuying] = useState(false);
   const [bought, setBought] = useState(false);
 
-  if (!nft) {
-    return (
-      <AppLayout>
-        <div className="flex items-center justify-center h-screen">
-          <p className="font-display text-foreground">Artefak tidak ditemukan</p>
-        </div>
-      </AppLayout>
-    );
+  const { address, isConnected } = useAccount();
+  const { buy, isPending, isConfirming, isSuccess, error } = useNFTBuy();
+
+  // Off-chain mock buy
+  const handleOffChainBuy = async () => {
+    setOffChainBuying(true);
+    await new Promise((r) => setTimeout(r, 2500));
+    setOffChainBuying(false);
+    setBought(true);
+    toast.success("Artefak berhasil diperoleh!");
+  };
+
+  // On-chain buy
+  const handleOnChainBuy = () => {
+    if (!isConnected || !nft) return;
+    buy(BigInt(nft.id), String(nft.price));
+    toast.info("Transaksi dikirim ke blockchain...");
+  };
+
+  // Watch for on-chain success
+  if (isSuccess && !bought) {
+    setBought(true);
+    toast.success("Artefak berhasil diperoleh on-chain!");
   }
 
-  const handleBuy = async () => {
-    setIsBuying(true);
-    await new Promise((r) => setTimeout(r, 2500));
-    setIsBuying(false);
-    setBought(true);
-  };
+  if (error && !bought) {
+    toast.error("Transaksi gagal: " + error.message.slice(0, 80));
+  }
+
+  const isBuying = offChainBuying || isPending || isConfirming;
 
   const rarityColors: Record<string, string> = {
     Common: "text-muted-foreground border-border",
