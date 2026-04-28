@@ -242,9 +242,3 @@ Font: **Display** (heading brutalist) + **Body** (sans-serif bersih)
 ## 📄 License
 
 MIT — Bebas digunakan, dimodifikasi, dan didistribusikan.
-
----
-
-<p align="center">
-  <strong>Dibangun dengan ❤️ menggunakan <a href="https://lovable.dev">Lovable</a></strong>
-</p>
