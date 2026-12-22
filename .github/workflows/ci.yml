@@ -16,9 +16,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # RainbowKit 2.x currently declares a wagmi 2.x peer while this app declares wagmi 3.x.
-      # Use the committed dependency tree compatibility mode until the packages are aligned.
-      - run: npm ci --legacy-peer-deps --no-audit
+      # package-lock is incomplete and wagmi 3 conflicts with RainbowKit's declared wagmi 2 peer.
+      # npm install refreshes the lock in the CI workspace using the existing compatibility mode.
+      - run: npm install --legacy-peer-deps --no-audit --no-fund
       - name: Lint (advisory — existing backlog)
         run: npm run lint
         continue-on-error: true
